@@ -1,44 +1,37 @@
-import Image from 'next/image';
 import Link from 'next/link';
-import netlifyLogo from 'public/netlify-logo.svg';
-import githubLogo from 'public/images/github-mark-white.svg';
 
 const navItems = [
     { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' },
-    { linkText: 'Classics', href: '/classics' },
-    { linkText: 'Middleware', href: '/middleware' },
-    { linkText: 'Routing', href: '/routing' }
+    { linkText: 'Products', href: '/products' },
+    { linkText: 'About', href: '/about' },
+    { linkText: 'Contact', href: '/contact' }
 ];
 
 export function Header() {
     return (
-        <nav className="flex flex-wrap items-center gap-4 pt-6 pb-12 sm:pt-12 md:pb-24">
-            <Link href="/">
-                <Image src={netlifyLogo} alt="Netlify logo" />
-            </Link>
-            {!!navItems?.length && (
-                <ul className="flex flex-wrap gap-x-4 gap-y-1">
-                    {navItems.map((item, index) => (
-                        <li key={index}>
-                            <Link href={item.href} className="inline-flex px-1.5 py-1 sm:px-3 sm:py-2">
-                                {item.linkText}
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
-            )}
-            <Link
-                href="https://github.com/netlify-templates/next-platform-starter"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ml-auto"
-            >
-                <Image src={githubLogo} alt="GitHub logo" className="w-7" />
-            </Link>
+        <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-primary/10">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="flex items-center justify-between h-16 sm:h-20">
+                    <Link href="/" className="nav-link flex items-center gap-2 no-underline">
+                        <span className="text-2xl sm:text-3xl">🍊</span>
+                        <span className="font-display text-xl sm:text-2xl font-bold text-primary-dark">
+                            Pazhamudir <span className="text-accent">Plus</span>
+                        </span>
+                    </Link>
+                    <ul className="flex items-center gap-1 sm:gap-2">
+                        {navItems.map((item, index) => (
+                            <li key={index}>
+                                <Link
+                                    href={item.href}
+                                    className="nav-link no-underline px-2 py-1.5 sm:px-4 sm:py-2 text-sm sm:text-base font-medium text-text-light hover:text-primary transition-colors rounded-lg hover:bg-primary/5"
+                                >
+                                    {item.linkText}
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
         </nav>
     );
 }

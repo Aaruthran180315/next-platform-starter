@@ -1,12 +1,13 @@
 import '../styles/globals.css';
-import { Footer } from '../components/footer';
 import { Header } from '../components/header';
+import { Footer } from '../components/footer';
 
 export const metadata = {
     title: {
-        template: '%s | Netlify',
-        default: 'Netlify Starter'
-    }
+        template: '%s | Pazhamudir Plus',
+        default: 'Pazhamudir Plus - Fresh Fruits & More'
+    },
+    description: 'Pazhamudir Plus - Your trusted destination for the freshest fruits, vegetables, juices, and dry fruits. Quality produce, every day.'
 };
 
 export default function RootLayout({ children }) {
@@ -15,14 +16,10 @@ export default function RootLayout({ children }) {
             <head>
                 <link rel="icon" href="/favicon.svg" sizes="any" />
             </head>
-            <body className="antialiased text-white bg-blue-900">
-                <div className="flex flex-col min-h-screen px-6 bg-noise sm:px-12">
-                    <div className="flex flex-col w-full max-w-5xl mx-auto grow">
-                        <Header />
-                        <main className="grow">{children}</main>
-                        <Footer />
-                    </div>
-                </div>
+            <body className="antialiased">
+                <Header />
+                <main>{children}</main>
+                <Footer />
             </body>
         </html>
     );
